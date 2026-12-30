@@ -1,0 +1,100 @@
+/* 나눔의 집 정산프로그램 디자인 : 색을 바꾸려면 아래 값만 고치면 됩니다 */
+:root {
+  --bg: #fff6f8;
+  --surface: #ffffff;
+  --line: #f3d3dc;
+  --text: #4a2b38;
+  --muted: #86616f;
+  --primary: #f7a8bf;
+  --primary-hover: #f394b0;
+  --danger: #c2183f;
+  --danger-bg: #ffe3e8;
+
+  /* 사업별 색 */
+  --restaurant: #ffd6e0;      /* 경로식당 : 분홍 */
+  --restaurant-btn: #ffbfce;
+  --delivery: #ffe1d6;        /* 식사배달 : 살구 */
+  --delivery-btn: #ffcbb8;
+  --donation: #f0dcf5;        /* 후원금 : 연보라 */
+  --donation-btn: #e3c5ec;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  word-break: keep-all;
+}
+#app { max-width: 1120px; margin: 0 auto; padding: 32px 20px 64px; }
+h1, h2, h3, p { margin: 0; }
+[hidden] { display: none !important; }
+
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; border: 0; border-radius: 16px; padding: 12px 22px; }
+button:disabled { cursor: default; opacity: .55; }
+:focus-visible { outline: 3px solid #b0486b; outline-offset: 2px; }
+.btn-primary { background: var(--primary); font-weight: 700; }
+.btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+.btn-plain { background: var(--surface); border: 1px solid var(--line); }
+.btn-plain:hover { background: var(--restaurant); }
+
+.message { padding: 12px 16px; border-radius: 12px; background: var(--danger-bg); color: var(--danger); }
+.message.ok { background: #e6f4ea; color: #1f6238; }
+.muted { color: var(--muted); font-size: 15px; }
+
+/* 로그인 */
+.login { max-width: 520px; margin: 9vh auto 0; text-align: center; }
+.login h1 { font-size: clamp(30px, 7vw, 46px); line-height: 1.25; margin: 4px 0 8px; }
+.login .church { font-size: 21px; margin-bottom: 32px; }
+.login form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.field {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 0 18px;
+}
+.field:focus-within { border-color: #b0486b; }
+.field span { font-weight: 700; white-space: nowrap; }
+.field input { flex: 1; min-width: 0; border: 0; background: none; padding: 16px 0; outline: none; }
+
+/* 위쪽 줄 */
+.topbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+.topbar h1 { font-size: 27px; line-height: 1.3; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.topbar select { border: 1px solid var(--line); border-radius: 16px; background: var(--surface); padding: 11px 14px; }
+
+/* 보조금 입력 */
+.budget { max-width: 640px; }
+.budget form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin: 20px 0; }
+.budget .box { border-radius: 20px; padding: 18px 22px; }
+.budget .row { display: flex; align-items: center; gap: 12px; font-size: 20px; }
+.budget label { font-weight: 700; white-space: nowrap; }
+.budget input {
+  flex: 1; min-width: 0; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums;
+  border: 1px solid transparent; border-radius: 12px; background: var(--surface); padding: 10px 14px;
+}
+.budget .split { margin-top: 10px; text-align: right; font-size: 15px; }
+
+/* 메인 카드 */
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.program { display: flex; flex-direction: column; gap: 10px; }
+.card { flex: 1; border-radius: 24px; padding: 24px 22px; }
+.card h2 { text-align: center; font-size: 25px; }
+.card h3 { text-align: center; font-size: 17px; margin: 16px 0 10px; padding-bottom: 6px; border-bottom: 2px solid rgba(74, 43, 56, .2); }
+.card dl { margin: 0; display: grid; gap: 8px; }
+.card dl div { display: flex; justify-content: space-between; gap: 8px; }
+.card dt { white-space: nowrap; }
+.card dd { margin: 0; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+.card dd small { font-weight: 400; white-space: nowrap; }
+.over { color: var(--danger); }
+.card .message { margin-top: 14px; font-size: 15px; background: var(--surface); }
+
+.restaurant { background: var(--restaurant); } .restaurant-btn { background: var(--restaurant-btn); }
+.delivery   { background: var(--delivery); }   .delivery-btn   { background: var(--delivery-btn); }
+.donation   { background: var(--donation); }   .donation-btn   { background: var(--donation-btn); }
+
+@media (max-width: 860px) { .cards { grid-template-columns: 1fr; } }
+/* 후원금은 버튼이 2개라서, 카드 높이와 버튼 줄을 옆 사업과 맞춤 */
+@media (min-width: 861px) { .program:last-child { padding-bottom: 61px; } }
